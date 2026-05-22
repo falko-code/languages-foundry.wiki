@@ -28,4 +28,4 @@
 ### Other
 
 - [**ISafeStruct**](url)
-- [**Unit**](url)
+- [**Unit**](Unit-Struct)
