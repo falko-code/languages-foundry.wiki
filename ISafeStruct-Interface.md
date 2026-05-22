@@ -34,7 +34,7 @@ struct MyStruct : ISafeStruct
 > [!WARNING]
 > The second pattern only works if the chosen field has a meaningful distinction between its `default` and initialized states. For example, an `ImmutableArray<int>` can be empty (length 0) when initialized, but it is `null` (i.e. `IsDefault == true`) when zero-initialized via `default` — making it a reliable indicator.
 
-### The `ISafeStruct` easy validation
+### The `ISafeStruct` is easy to validate
 
 The second benefit of `ISafeStruct` is fast validation. The project provides `StructArgumentException` with a `ThrowIfNotInit` method for fluent argument checks:
 
