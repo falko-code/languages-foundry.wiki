@@ -8,7 +8,7 @@ For that purpose, the project provides the `ISafeStruct` interface. When a struc
 
 The `ISafeStruct` can be implemented in two ways:
 
-1. **Declare `IsInit` as a property initialized to `true`:**
+#### Declare `IsInit` as a property initialized to `true`
 
 ```csharp
 struct MyStruct : ISafeStruct
@@ -18,7 +18,7 @@ struct MyStruct : ISafeStruct
 }
 ```
 
-2. **Derive `IsInit` from another field:**
+#### Derive `IsInit` from another field
 
 Storing `IsInit = true` always adds an extra field to the struct. If another field can already tell you whether the struct was initialized, you can derive `IsInit` from it to save memory:
 
