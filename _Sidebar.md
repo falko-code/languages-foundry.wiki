@@ -3,7 +3,7 @@
 - [Declaring](url)
 - [Compiling](url)
 - [Caching](url)
-- [Outing](url)
+- [Writing](url)
 
 ## Deepdrive
 
