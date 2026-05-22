@@ -14,18 +14,18 @@
 
 ### Elements
 
-- [ILanguageElement](url)
-- [CompilerElement](url)
-- [CompilerOrLanguageElement](url)
-- [IndentationElement](url)
+- [**ILanguageElement**](url)
+- [**CompilerElement**](url)
+- [**CompilerOrLanguageElement**](url)
+- [**IndentationElement**](url)
 
 ### Utf8
 
-- [Utf8String](url)
-- [Utf8Char](url)
-- [Utf8Buffer](url)
+- [**Utf8String**](url)
+- [**Utf8Char**](url)
+- [**Utf8Buffer**](url)
 
 ### Other
 
-- [ISafeStruct](url)
-- [Unit](url)
+- [**ISafeStruct**](url)
+- [**Unit**](url)
