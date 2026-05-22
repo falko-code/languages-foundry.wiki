@@ -12,10 +12,6 @@
 - [CompilerOrLanguageElement](url)
 - [IndentationElement](url)
 
-### Mixins
-
-- [IIndentationElementMixin](url)
-
 ### Utf8
 
 - [Utf8String](url)
