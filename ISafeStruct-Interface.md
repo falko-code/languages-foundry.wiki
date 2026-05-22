@@ -1,14 +1,14 @@
-Any structures can be created as with `default` keyword. As we all know, if structure created as default, constructor of structure will be not called. 
+Any structure can be created with the `default` keyword. As we all know, when a structure is created as `default`, its constructor is not called.
 
-The problems with default created structure can be when we trying to check the. Sometimes we need to check a lot fields one default and do complex logic.
+This can become a problem when we need to validate a default-created structure — sometimes we have to check many fields at once and execute complex logic just to determine whether the struct was properly initialized.
 
-Also sometimes is default structure is can be something okay, and we need to know, Constructure of structure been invoked or now.
+Sometimes a default structure is acceptable, and sometimes it is not — either way, we need a reliable way to know whether the constructor was invoked or the struct was just zero-initialized.
 
-So the current project present `ISafeStruct` interface. If struct is implement, that provides `IsInit` field for check. Structure been created from contractor or as default.
+For that purpose, the project provides the `ISafeStruct` interface. When a struct implements it, the interface exposes an `IsInit` property that indicates whether the struct was created via a constructor or produced by `default`.
 
-We can use `ISafeStruct` interface as pattern in 2 ways:
+`ISafeStruct` can be implemented in two ways:
 
-Declare property as equals to true:
+**1. Declare `IsInit` as a property initialized to `true`:**
 
 ```csharp
 struct MyStruct : ISafeStruct
@@ -18,7 +18,9 @@ struct MyStruct : ISafeStruct
 }
 ```
 
-But IsInit to true always creates one more field in structure, sometimes we can orient to other fields for understand, and safe some memory as:
+**2. Derive `IsInit` from another field:**
+
+Storing `IsInit = true` always adds an extra field to the struct. If another field can already tell you whether the struct was initialized, you can derive `IsInit` from it to save memory:
 
 ```csharp
 struct MyStruct : ISafeStruct
@@ -29,12 +31,16 @@ struct MyStruct : ISafeStruct
 }
 ```
 
-Second pattern can be used only if that reference as structure is init but not default
-For example array can be 0 length, is default, but null array is not init.
+> [!WARNING]
+> The second pattern only works if the chosen field has a meaningful distinction between its `default` and initialized states. For example, an `ImmutableArray<int>` can be empty (length 0) when initialized, but it is `null` (i.e. `IsDefault == true`) when zero-initialized via `default` — making it a reliable indicator.
 
-So its need to cost in conditions. 
+---
 
-Second why we have ISafeStructure is ability to check that fast, for that we present `StructArgumentException` class, with ThrowIfNotInit method that you can use for fluent checks in code for arguments:
+The second benefit of `ISafeStruct` is fast validation. The project provides `StructArgumentException` with a `ThrowIfNotInit` method for fluent argument checks:
+
 ```csharp
-StructArgumentException.ThrowIfNotDefault(in myStructure);
+StructArgumentException.ThrowIfNotInit(in myStructure);
 ```
+
+> [!TIP]
+> Prefer `StructArgumentException.ThrowIfNotInit` over manual `IsInit` checks at method entry points — it keeps argument validation concise and consistent across the codebase.
