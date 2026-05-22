@@ -1,9 +1,9 @@
 ## Usage
 
-- [Declare](url)
-- [Compile](url)
-- [Cache](url)
-- [Output](url)
+- [Declaring](url)
+- [Compiling](url)
+- [Caching](url)
+- [Outing](url)
 
 ## Deepdrive
 
