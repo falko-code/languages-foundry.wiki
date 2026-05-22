@@ -27,5 +27,5 @@
 
 ### Other
 
-- [**ISafeStruct**](ISafeStruct-Interface)
-- [**Unit**](Unit-Struct)
+- [**ISafeStruct**](The-ISafeStruct-Interface-Pattern)
+- [**Unit**](The-Unit-Struct-as-Void-Argument)
