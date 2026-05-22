@@ -6,7 +6,7 @@ Sometimes a default structure is acceptable, and sometimes it is not — either 
 
 For that purpose, the project provides the `ISafeStruct` interface. When a struct implements it, the interface exposes an `IsInit` property that indicates whether the struct was created via a constructor or produced by `default`.
 
-The `ISafeStruct` can be implemented in two ways:
+### The `ISafeStruct` can be implemented in two ways
 
 #### Declare `IsInit` as a property initialized to `true`
 
@@ -34,7 +34,7 @@ struct MyStruct : ISafeStruct
 > [!WARNING]
 > The second pattern only works if the chosen field has a meaningful distinction between its `default` and initialized states. For example, an `ImmutableArray<int>` can be empty (length 0) when initialized, but it is `null` (i.e. `IsDefault == true`) when zero-initialized via `default` — making it a reliable indicator.
 
----
+### The `ISafeStruct` easy validation
 
 The second benefit of `ISafeStruct` is fast validation. The project provides `StructArgumentException` with a `ThrowIfNotInit` method for fluent argument checks:
 
