@@ -15,3 +15,9 @@
 ### Mixins
 
 - [IIndentationElementMixin](url)
+
+### Utf8
+
+- [Utf8String](url)
+- [Utf8Char](url)
+- [Utf8Buffer](url)
