@@ -12,6 +12,8 @@ For that purpose, the project provides the `ISafeStruct` interface. When a struc
 
 **Declare `IsInit` as a property initialized to `true`**
 
+Easy and most common.
+
 ```csharp
 struct MyStruct : ISafeStruct
 {
