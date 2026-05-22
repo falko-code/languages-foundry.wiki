@@ -27,5 +27,5 @@
 
 ### Other
 
-- [**ISafeStruct**](url)
+- [**ISafeStruct**](ISafeStruct-Interface)
 - [**Unit**](Unit-Struct)
