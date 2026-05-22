@@ -1,16 +1,16 @@
 ## Usage
 
-- [Declaring](url)
-- [Compiling](url)
-- [Caching](url)
-- [Writing](url)
+- [**Declaring**](url)
+- [**Compiling**](url)
+- [**Caching**](url)
+- [**Writing**](url)
 
 ## Deepdrive
 
 ### Compilers
 
-- [ILanguageCompiler](url)
-- [IElementCompiler](url)
+- [**ILanguageCompiler**](url)
+- [**IElementCompiler**](url)
 
 ### Elements
 
