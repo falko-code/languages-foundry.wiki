@@ -1,3 +1,5 @@
+### Why we need `ISafeStruct`
+
 Any structure can be created with the `default` keyword. As we all know, when a structure is created as `default`, its constructor is not called.
 
 This can become a problem when we need to validate a default-created structure — sometimes we have to check many fields at once and execute complex logic just to determine whether the struct was properly initialized.
