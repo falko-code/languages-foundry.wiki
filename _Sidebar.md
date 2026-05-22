@@ -21,3 +21,8 @@
 - [Utf8String](url)
 - [Utf8Char](url)
 - [Utf8Buffer](url)
+
+### Other
+
+- [ISafeStruct](url)
+- [Unit](url)
