@@ -6,9 +6,9 @@ Sometimes a default structure is acceptable, and sometimes it is not — either 
 
 For that purpose, the project provides the `ISafeStruct` interface. When a struct implements it, the interface exposes an `IsInit` property that indicates whether the struct was created via a constructor or produced by `default`.
 
-`ISafeStruct` can be implemented in two ways:
+The `ISafeStruct` can be implemented in two ways:
 
-**1. Declare `IsInit` as a property initialized to `true`:**
+1. **Declare `IsInit` as a property initialized to `true`:**
 
 ```csharp
 struct MyStruct : ISafeStruct
@@ -18,7 +18,7 @@ struct MyStruct : ISafeStruct
 }
 ```
 
-**2. Derive `IsInit` from another field:**
+2. **Derive `IsInit` from another field:**
 
 Storing `IsInit = true` always adds an extra field to the struct. If another field can already tell you whether the struct was initialized, you can derive `IsInit` from it to save memory:
 
