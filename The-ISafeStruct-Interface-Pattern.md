@@ -1,5 +1,3 @@
-### Why we need `ISafeStruct`
-
 Any structure can be created with the `default` keyword. As we all know, when a structure is created as `default`, its constructor is not called.
 
 This can become a problem when we need to validate a default-created structure — sometimes we have to check many fields at once and execute complex logic just to determine whether the struct was properly initialized.
@@ -8,9 +6,11 @@ Sometimes a default structure is acceptable, and sometimes it is not — either 
 
 For that purpose, the project provides the `ISafeStruct` interface. When a struct implements it, the interface exposes an `IsInit` property that indicates whether the struct was created via a constructor or produced by `default`.
 
-### The `ISafeStruct` can be implemented in two ways
+### Implementation
 
-#### Declare `IsInit` as a property initialized to `true`
+`ISafeStruct` can be implemented in two ways.
+
+**Declare `IsInit` as a property initialized to `true`**
 
 ```csharp
 struct MyStruct : ISafeStruct
@@ -20,7 +20,7 @@ struct MyStruct : ISafeStruct
 }
 ```
 
-#### Derive `IsInit` from another field
+**Derive `IsInit` from another field**
 
 Storing `IsInit = true` always adds an extra field to the struct. If another field can already tell you whether the struct was initialized, you can derive `IsInit` from it to save memory:
 
@@ -36,7 +36,8 @@ struct MyStruct : ISafeStruct
 > [!WARNING]
 > The second pattern only works if the chosen field has a meaningful distinction between its `default` and initialized states. For example, an `ImmutableArray<int>` can be empty (length 0) when initialized, but it is `null` (i.e. `IsDefault == true`) when zero-initialized via `default` — making it a reliable indicator.
 
-### How easy validate `ISafeStruct`
+### Validation
+
 The second benefit of `ISafeStruct` is fast validation. The project provides `StructArgumentException` with a `ThrowIfNotInit` method for fluent argument checks:
 
 ```csharp
