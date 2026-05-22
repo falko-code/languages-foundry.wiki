@@ -7,8 +7,7 @@ For that purpose, the project provides the `Unit` type - a lightweight empty str
 ```csharp
 var tab = Utf8Buffer.StringScope(default(Unit), static (scoped ref buffer, in _) =>
 {
-    Utf8Char space = " "u8;
-    buffer.AllocateAppend(space, 4);
+    buffer.AllocateAppend(Utf8Chars.Space, 4);
 });
 ```
 
